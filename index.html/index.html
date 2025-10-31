@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalVertical - Logistics Tracking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a237e;
+            --secondary-blue: #283593;
+            --accent-gold: #ffd700;
+            --light-gold: #fff9c4;
+            --dark-blue: #0d1b2a;
+            --light-bg: #f8f9fa;
+            --text-dark: #212529;
+            --text-light: #f8f9fa;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(26, 35, 126, 0.2) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(13, 27, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--accent-gold), var(--light-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        main {
+            padding: 2rem 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h2 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 i {
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--light-gold);
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--accent-gold), var(--light-gold));
+            color: var(--dark-blue);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-gold), var(--primary-blue));
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-status {
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-remark {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .tracking-number-display {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+        
+        .note {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            border-left: 3px solid var(--accent-gold);
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Client Interface -->
+    <div id="client-interface">
+        <header><img src="data:image/png;base64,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" alt="Logo" style="position: absolute; top: 20px; right: 20px; width: 100px; height: auto;">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-shipping-fast logo-icon"></i>
+                        <h1>GlobalVertical</h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="container">
+                <section class="card">
+                    <h2><i class="fas fa-search"></i> Track Your Package</h2>
+                    <div class="form-group">
+                        <label for="tracking-number">Please enter tracking number</label>
+                        <input type="text" id="tracking-number" placeholder="e.g., WKRAY25102101">
+                    </div>
+                    <button class="btn pulse" id="track-button" onclick="trackPackage()">
+                        <i class="fas fa-satellite-dish"></i> Track
+                    </button>
+                </section>
+                
+                <section class="card" id="results-section" style="display: none;">
+                    <div class="results-header">
+                        <h2><i class="fas fa-route"></i> Tracking Information</h2>
+                        <div class="tracking-number-display" id="tracking-number-display"></div>
+                    </div>
+                    <div class="timeline" id="timeline">
+                        <!-- Tracking events will be dynamically generated here -->
+                    </div>
+                    <div class="note">
+                        <p><strong>Note:</strong> The sailing schedule will be updated by GlobalVertical every Friday or Monday. Please pay attention to the new schedule notifications.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/8618664051817" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Tracking data
+        const trackingData = {
+            "WKRAY25102101": [
+                {
+                    "date": "2025-10-17 15:17:35",
+                    "status": "Customs clearance",
+                    "remark": "Pre-scheduled vessel: ETD 10-20th OOCL BRAZIL 051S"
+                },
+                {
+                    "date": "2025-10-20 10:21:27",
+                    "status": "Port congestion",
+                    "remark": "Delayed departure, ETD 10-21st"
+                },
+                {
+                    "date": "2025-10-21 14:25:33",
+                    "status": "Vessel departs",
+                    "remark": "ETA: 2025-11-15th"
+                },
+                {
+                    "date": "2025-10-21 10:25:41",
+                    "status": "Vessel underway",
+                    "remark": "ETA: 2025-11-15th"
+                }
+            ]
+        };
+        
+        // Track package function
+        function trackPackage() {
+            const trackingNumber = document.getElementById('tracking-number').value.trim();
+            if (!trackingNumber) {
+                alert('Please enter a tracking number');
+                return;
+            }
+            
+            displayTrackingInfo(trackingNumber);
+        }
+        
+        // Display tracking information
+        function displayTrackingInfo(trackingNumber) {
+            const resultsSection = document.getElementById('results-section');
+            const timeline = document.getElementById('timeline');
+            const trackingNumberDisplay = document.getElementById('tracking-number-display');
+            
+            // Clear previous results
+            timeline.innerHTML = '';
+            
+            if (trackingData[trackingNumber]) {
+                const events = trackingData[trackingNumber];
+                
+                // Generate timeline
+                events.forEach(event => {
+                    const timelineItem = document.createElement('div');
+                    timelineItem.className = 'timeline-item';
+                    
+                    timelineItem.innerHTML = `
+                        <div class="timeline-date">${event.date}</div>
+                        <div class="timeline-status">${event.status}</div>
+                        <div class="timeline-remark">${event.remark}</div>
+                    `;
+                    
+                    timeline.appendChild(timelineItem);
+                });
+                
+                trackingNumberDisplay.textContent = `Tracking Number: ${trackingNumber}`;
+                resultsSection.style.display = 'block';
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                timeline.innerHTML = `
+                    <div class="no-results">
+                        No tracking information found for this number
+                    </div>
+                `;
+                trackingNumberDisplay.textContent = `Tracking Number: ${trackingNumber}`;
+                resultsSection.style.display = 'block';
+            }
+        }
+        
+        // Allow pressing Enter to track
+        document.getElementById('tracking-number').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                trackPackage();
+            }
+        });
+        
+        // Auto-focus on the tracking input field
+        document.getElementById('tracking-number').focus();
+    </script>
+</body>
+</html>
